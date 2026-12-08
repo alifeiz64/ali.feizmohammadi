@@ -124,24 +124,28 @@ for num,title,p1,p2,refs in research_areas:
     research+=f'<section class="research-row"><span class="research-num" aria-hidden="true">{num}</span><div class="research-text"><h2>{e(title)}</h2><p>{e(p1)}</p><p>{e(p2)}</p></div><aside class="research-reading" aria-label="Related papers"><h3>Related papers</h3>{"".join(reading(pid) for pid in refs)}</aside></section>'
 research+='''<aside class="methods-note"><h2>Methods &amp; themes</h2><p>Unique continuation · Carleman estimates · Microlocal analysis · Spectral theory · Riemannian and Lorentzian geometry</p></aside>'''
 
+def publication_year(p):
+    # Accepted papers are grouped by acceptance year, without inventing a publication year.
+    return p.get('accepted_year', p['year'])
+
 def paper_html(p):
     pid=p['arxiv']
-    search=' '.join([p['title'],*p['authors'],str(p['year']),p['journal'],p['doi'],pid])
-    journal=(f'<em>{e(p["journal"])}</em> <span class="details">· {e(p["details"])} · {p["year"]}</span>' if p['journal'] else f'{e(p["details"])} · {p["year"]}')
+    search=' '.join([p['title'],*p['authors'],str(publication_year(p)),p['journal'],p['doi'],pid])
+    journal=(f'<em>{e(p["journal"])}</em> <span class="details">· {e(p["details"])} · {publication_year(p)}</span>' if p['journal'] else f'{e(p["details"])} · {p["year"]}')
     links=(ext('https://doi.org/'+p['doi'],'Journal ↗') if p['doi'] else '')+ext('https://arxiv.org/abs/'+pid,'arXiv ↗')+ext('https://arxiv.org/pdf/'+pid,'PDF ↗')
     return f'''<article class="paper" id="paper-{pid}" data-status="{p['status']}" data-search="{e(search)}"><h3>{ext('https://arxiv.org/abs/'+pid,e(p['title']))}</h3><p class="paper-authors">{e(', '.join(p['authors']))}</p><p class="paper-venue">{journal}</p><div class="paper-links">{links}</div></article>'''
 
 publications=f'''<div class="page-intro"><p class="eyebrow">Publications</p><h1>Papers &amp; preprints</h1><p class="lead">Research in inverse problems, partial differential equations, and geometry.</p><div class="page-links">{ext(ARXIV,'View on arXiv ↗','text-link')}<a class="text-link" href="publications.bib" download>Download bibliography ↓</a></div></div>
 <div class="publication-tools" hidden><div class="filter-buttons" role="group" aria-label="Filter by publication type">'''
-for key,label in [('all','All'),('published','Published'),('preprint','Preprints'),('earlier','Earlier work')]:
+for key,label in [('all','All'),('published','Published &amp; accepted'),('preprint','Preprints'),('earlier','Earlier work')]:
     n=len(papers) if key=='all' else len([p for p in papers if p['status']==key])
     publications+=f'<button type="button" class="filter-button" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}<span>{n}</span></button>'
 publications+='''</div><div class="search-wrap"><label for="paper-search" class="sr-only">Search publications by title, author, journal, or year</label><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="m12 12 5 5" stroke="currentColor" stroke-width="1.4"/></svg><input type="search" id="paper-search" placeholder="Search title, author, year…" autocomplete="off"></div></div><p class="result-count" id="result-count" role="status" aria-live="polite">37 papers</p>
 <div id="empty-results" class="empty-state" hidden><p>No papers match this search.</p><button id="reset-search" type="button">Clear the search and show all papers</button></div>'''
-for key,title,subtitle in [('preprint','Preprints','2024–2026'),('published','Publications','2019–2026'),('earlier','Earlier manuscripts','Unpublished work')]:
-    group=sorted([p for p in papers if p['status']==key],key=lambda p:p['year'],reverse=True)
+for key,title,subtitle in [('preprint','Preprints','2024–2026'),('published','Published &amp; accepted','2019–2026'),('earlier','Earlier manuscripts','Unpublished work')]:
+    group=sorted([p for p in papers if p['status']==key],key=publication_year,reverse=True)
     publications+=f'<section class="pub-section" aria-label="{title}"><div class="pub-group-heading"><h2>{title}</h2><span>{subtitle}</span></div>'
-    for year,items in groupby(group,key=lambda p:p['year']):
+    for year,items in groupby(group,key=publication_year):
         publications+=f'<div class="pub-year"><h3>{year}</h3><div>'+''.join(paper_html(p) for p in items)+'</div></div>'
     publications+='</section>'
 publications+='''<section class="dissertation"><h2>PhD dissertation</h2><div><h3><a href="https://hdl.handle.net/1807/89822" target="_blank" rel="noopener noreferrer">Recovery of a Potential from Boundary Data in Locally Conformally Transversally Anisotropic Geometries ↗</a></h3><p>University of Toronto, 2018</p></div></section>'''
@@ -182,11 +186,14 @@ for filename,title,description,body in pages:
 def bib_value(s):
     return s.replace('Lᵖ',r'$L^p$').replace('–','--').replace('&',r'\&')
 
-bib=['% Bibliography for Ali Feizmohammadi. UTF-8; suitable for BibLaTeX/Biber.\n% Publication status reflects the personal website reviewed on 17 October 2026.\n']
-for p in sorted(papers,key=lambda p:p['year'],reverse=True):
+bib=['% Bibliography for Ali Feizmohammadi. UTF-8; suitable for BibLaTeX/Biber.\n% Publication status is maintained in source/content/publications.json.\n']
+for p in sorted(papers,key=publication_year,reverse=True):
     fields={'title':'{'+bib_value(p['title'])+'}','author':' and '.join(p['authors']),'year':str(p['year']),'eprint':p['arxiv'],'archivePrefix':'arXiv','url':'https://arxiv.org/abs/'+p['arxiv']}
     kind='article' if p['status']=='published' else 'misc'
-    if p['journal']: fields['journal']=p['journal']
+    if p['journal']: fields['journal']=bib_value(p['journal'])
+    if p.get('accepted_year'):
+        fields.pop('year')
+        fields['pubstate']='forthcoming'
     if p['doi']: fields['doi']=p['doi']
     if p['details']: fields['note']=p['details'].replace('–','--')
     bib.append('@'+kind+'{Feizmohammadi'+p['arxiv'].replace('.','')+',\n'+',\n'.join('  '+k+' = {'+v+'}' for k,v in fields.items())+'\n}\n')

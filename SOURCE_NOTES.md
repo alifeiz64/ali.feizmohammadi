@@ -9,7 +9,7 @@ Primary sources:
 - Calderón Prize: https://ipia.site/wp/calderon-prizes/
 - Thesis record: https://hdl.handle.net/1807/89822
 
-The new site preserves 29 published papers, 6 current preprints, 2 earlier unpublished manuscripts, 28 talks and visits, and 18 teaching records. Public preprints are distinguished from published papers and older unpublished work.
+The initial migration preserved 29 published or in-press papers, 6 current preprints, 2 earlier unpublished manuscripts, 28 talks and visits, and 18 teaching records. Public preprints are distinguished from published papers and older unpublished work.
 
 Corrections made during migration:
 
@@ -23,3 +23,9 @@ Corrections made during migration:
 No private manuscripts, job-application materials, or unannounced research results are included. The source site contained no portrait or CV download, so no placeholder links were added.
 
 Verification: generated content counts, local links and anchors, metadata, responsive CSS rules, external-link attributes, and JavaScript syntax are checked before publication. Browser rendering is not checked when the supported browser QA capability is unavailable.
+
+## Author-confirmed update — 7 December 2026
+
+- Marked *Entanglement principle for the fractional Laplacian with applications to inverse problems* (Ali Feizmohammadi and Yi-Hsuan Lin, arXiv:2412.13118) as accepted for publication in *Analysis & PDE*, following the author’s confirmation.
+- Moved the paper into the published/accepted group, dated by its 2026 acceptance. The original 2024 preprint year is retained in the source; no journal publication year, volume, pages, or DOI is inferred. The bibliography marks the article as forthcoming.
+- Current totals: 30 published/accepted papers, 5 preprints, and 2 earlier manuscripts (37 papers overall).
