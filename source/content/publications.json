@@ -26,17 +26,18 @@
     "details": "Preprint"
   },
   {
-    "arxiv": "2509.04289",
-    "title": "Recovery of Sturm-Liouville operators from partial boundary spectral data and applications",
+    "arxiv": "2412.13118",
+    "title": "Entanglement principle for the fractional Laplacian with applications to inverse problems",
     "authors": [
       "Ali Feizmohammadi",
-      "Yavar Kian"
+      "Yi-Hsuan Lin"
     ],
-    "doi": "10.1007/s00023-026-01696-x",
-    "journal": "Annales Henri Poincaré",
-    "year": 2026,
-    "details": "In press",
-    "status": "published"
+    "doi": "",
+    "journal": "Analysis & PDE",
+    "year": 2024,
+    "status": "published",
+    "details": "Accepted for publication",
+    "accepted_year": 2026
   },
   {
     "arxiv": "2507.22723",
@@ -52,18 +53,17 @@
     "details": "Preprint"
   },
   {
-    "arxiv": "2506.17648",
-    "title": "Simultaneous identification of coefficients and source in a subdiffusion equation from one passive measurement",
+    "arxiv": "2407.16866",
+    "title": "Calderón problem for fractional Schrödinger operators on closed Riemannian manifolds",
     "authors": [
-      "Maolin Deng",
       "Ali Feizmohammadi",
-      "Bangti Jin",
-      "Yavar Kian"
+      "Katya Krupchyk",
+      "Gunther Uhlmann"
     ],
-    "doi": "10.1007/s00209-026-03998-6",
-    "journal": "Mathematische Zeitschrift",
+    "doi": "10.1007/s00222-026-01432-6",
+    "journal": "Inventiones Mathematicae",
     "year": 2026,
-    "details": "312, article 100",
+    "details": "In press",
     "status": "published"
   },
   {
@@ -96,31 +96,31 @@
     "status": "published"
   },
   {
-    "arxiv": "2412.13118",
-    "title": "Entanglement principle for the fractional Laplacian with applications to inverse problems",
+    "arxiv": "2509.04289",
+    "title": "Recovery of Sturm-Liouville operators from partial boundary spectral data and applications",
     "authors": [
       "Ali Feizmohammadi",
-      "Yi-Hsuan Lin"
+      "Yavar Kian"
     ],
-    "doi": "",
-    "journal": "Analysis & PDE",
-    "year": 2024,
-    "status": "published",
-    "details": "Accepted for publication",
-    "accepted_year": 2026
-  },
-  {
-    "arxiv": "2407.16866",
-    "title": "Calderón problem for fractional Schrödinger operators on closed Riemannian manifolds",
-    "authors": [
-      "Ali Feizmohammadi",
-      "Katya Krupchyk",
-      "Gunther Uhlmann"
-    ],
-    "doi": "10.1007/s00222-026-01432-6",
-    "journal": "Inventiones Mathematicae",
+    "doi": "10.1007/s00023-026-01696-x",
+    "journal": "Annales Henri Poincaré",
     "year": 2026,
     "details": "In press",
+    "status": "published"
+  },
+  {
+    "arxiv": "2506.17648",
+    "title": "Simultaneous identification of coefficients and source in a subdiffusion equation from one passive measurement",
+    "authors": [
+      "Maolin Deng",
+      "Ali Feizmohammadi",
+      "Bangti Jin",
+      "Yavar Kian"
+    ],
+    "doi": "10.1007/s00209-026-03998-6",
+    "journal": "Mathematische Zeitschrift",
+    "year": 2026,
+    "details": "312, article 100",
     "status": "published"
   },
   {

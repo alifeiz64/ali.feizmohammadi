@@ -29,3 +29,5 @@ Verification: generated content counts, local links and anchors, metadata, respo
 - Marked *Entanglement principle for the fractional Laplacian with applications to inverse problems* (Ali Feizmohammadi and Yi-Hsuan Lin, arXiv:2412.13118) as accepted for publication in *Analysis & PDE*, following the author’s confirmation.
 - Moved the paper into the published/accepted group, dated by its 2026 acceptance. The original 2024 preprint year is retained in the source; no journal publication year, volume, pages, or DOI is inferred. The bibliography marks the article as forthcoming.
 - Current totals: 30 published/accepted papers, 5 preprints, and 2 earlier manuscripts (37 papers overall).
+
+- Ordered the 2026 journal papers by the author’s confirmed acceptance chronology: Analysis & PDE first, Inventiones Mathematicae second, then Annales Henri Poincaré, followed by the remaining 2026 paper. The generator preserves source order within each year.
